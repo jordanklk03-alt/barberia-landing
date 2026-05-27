@@ -1,0 +1,40 @@
+---
+// Header component con navegación sticky
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 glass border-b border-barber-gold/20">
+  <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+    {/* Logo */}
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-gradient-to-br from-barber-gold to-yellow-600 rounded-lg flex items-center justify-center">
+        <span class="text-barber-dark font-bold text-xl">B</span>
+      </div>
+      <span class="text-xl font-display font-bold gradient-text">BARBERÍA</span>
+    </div>
+
+    {/* Navigation Links */}
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#servicios" class="hover:text-barber-gold transition-colors">Servicios</a>
+      <a href="#galeria" class="hover:text-barber-gold transition-colors">Galería</a>
+      <a href="#testimonios" class="hover:text-barber-gold transition-colors">Testimonios</a>
+      <a href="#ubicacion" class="hover:text-barber-gold transition-colors">Ubicación</a>
+    </div>
+
+    {/* CTA Button */}
+    <a
+      href="https://wa.me/18095551234?text=Hola,%20quiero%20reservar%20una%20cita"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-barber-gold text-barber-dark px-6 py-2 rounded-lg font-semibold hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105"
+    >
+      Reservar
+    </a>
+  </nav>
+</header>
+
+<style>
+  .glass {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+  }
+</style>

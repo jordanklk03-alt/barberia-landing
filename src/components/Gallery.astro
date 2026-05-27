@@ -1,0 +1,107 @@
+---
+// Componente de galería con antes y después
+const gallery = [
+  {
+    id: 1,
+    title: "Fade Moderno",
+    before: "https://d2xsxph8kpxj0f.cloudfront.net/310519663493930384/bnzY8ZPTnsMF9HbFfegyZD/barber-before-after-MMouQg8qCygPkjHKCqPbs8.webp",
+    category: "Cortes"
+  },
+  {
+    id: 2,
+    title: "Barba Premium",
+    before: "https://d2xsxph8kpxj0f.cloudfront.net/310519663493930384/bnzY8ZPTnsMF9HbFfegyZD/barber-beard-jeyfX5JPg57RtKji745HvU.webp",
+    category: "Barba"
+  },
+  {
+    id: 3,
+    title: "Diseño Especial",
+    before: "https://d2xsxph8kpxj0f.cloudfront.net/310519663493930384/bnzY8ZPTnsMF9HbFfegyZD/barber-fade-detail-73VLFP97VVZqxD2nerjxxj.webp",
+    category: "Diseños"
+  }
+];
+---
+
+<section id="galeria" class="py-20 bg-barber-dark">
+  <div class="container mx-auto px-4">
+    {/* Header */}
+    <div class="text-center mb-16" data-scroll>
+      <p class="text-barber-gold text-lg font-semibold mb-4">NUESTRO TRABAJO</p>
+      <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+        Galería de <span class="gradient-text">Transformaciones</span>
+      </h2>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+        Mira los resultados de nuestro trabajo. Cada corte es una obra maestra.
+      </p>
+    </div>
+
+    {/* Gallery Grid */}
+    <div class="grid md:grid-cols-3 gap-6">
+      {gallery.map((item, index) => (
+        <div
+          key={item.id}
+          class="group relative overflow-hidden rounded-xl scroll-fade"
+          data-scroll
+          style={{ animationDelay: `${index * 100}ms` }}
+        >
+          {/* Image Container */}
+          <div class="relative h-96 overflow-hidden bg-barber-accent">
+            <img
+              src={item.before}
+              alt={item.title}
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+            />
+            
+            {/* Overlay */}
+            <div class="absolute inset-0 bg-gradient-to-t from-barber-dark via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6 w-full">
+                <p class="text-barber-gold text-sm font-semibold mb-2">{item.category}</p>
+                <h3 class="text-2xl font-display font-bold mb-4">{item.title}</h3>
+                <a
+                  href="https://wa.me/18095551234?text=Hola,%20me%20gustaría%20un%20corte%20como%20el%20de%20{item.title}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block bg-barber-gold text-barber-dark px-6 py-2 rounded-lg font-semibold hover:bg-yellow-500 transition-all duration-300"
+                >
+                  Reservar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Category Badge */}
+          <div class="absolute top-4 right-4 bg-barber-gold/90 text-barber-dark px-4 py-2 rounded-full text-sm font-semibold">
+            {item.category}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* View More */}
+    <div class="mt-12 text-center">
+      <p class="text-gray-400 mb-6">¿Quieres ver más trabajos? Síguenos en Instagram</p>
+      <a
+        href="https://instagram.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-barber-gold/20 text-barber-gold px-8 py-4 rounded-lg font-bold hover:bg-barber-gold hover:text-barber-dark transition-all duration-300"
+      >
+        📸 Ver Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scroll-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+  }
+
+  .scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+// Hero section con imagen de fondo y CTA
+---
+
+<section class="relative w-full h-screen overflow-hidden pt-20">
+  {/* Background Image */}
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493930384/bnzY8ZPTnsMF9HbFfegyZD/barber-hero-EeXwXHpXzNBKaBTpSd6SHg.webp"
+      alt="Barbería Premium"
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-barber-dark/80 via-barber-dark/60 to-transparent"></div>
+  </div>
+
+  {/* Content */}
+  <div class="relative z-10 h-full flex items-center">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <div class="animate-fade-in">
+        <p class="text-barber-gold text-lg font-semibold mb-4">✂️ BARBERÍA PREMIUM</p>
+        <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
+          Tu Estilo,
+          <span class="gradient-text">Nuestra Pasión</span>
+        </h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-xl">
+          Experimenta el arte del barbering en su máxima expresión. Cortes precisos, barba impecable y atención de clase mundial.
+        </p>
+
+        {/* CTA Buttons */}
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="https://wa.me/18095551234?text=Hola,%20quiero%20reservar%20una%20cita"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-barber-gold text-barber-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105 inline-flex items-center justify-center gap-2"
+          >
+            📱 Reservar por WhatsApp
+          </a>
+          <a
+            href="#servicios"
+            class="border-2 border-barber-gold text-barber-gold px-8 py-4 rounded-lg font-bold text-lg hover:bg-barber-gold/10 transition-all duration-300"
+          >
+            Ver Servicios
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {/* Scroll Indicator */}
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+    <svg class="w-6 h-6 text-barber-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-bounce {
+    animation: bounce 2s infinite;
+  }
+</style>
